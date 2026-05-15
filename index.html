@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artikel Trainer</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eef2f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.game{
+    background:white;
+    width:500px;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.word{
+    font-size:34px;
+    margin:20px 0;
+    color:#2c3e50;
+}
+
+.translation{
+    color:#666;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+}
+
+button{
+    width:100px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.der{
+    background:#3498db;
+    color:white;
+}
+
+.die{
+    background:#e91e63;
+    color:white;
+}
+
+.das{
+    background:#2ecc71;
+    color:white;
+}
+
+.feedback{
+    margin-top:25px;
+    font-size:22px;
+    min-height:30px;
+    font-weight:bold;
+}
+
+.score{
+    margin-top:20px;
+    font-size:18px;
+}
+
+.next{
+    margin-top:20px;
+    width:100%;
+    background:#444;
+    color:white;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <h1>Тренировка артиклей 🇩🇪</h1>
+
+    <div class="word" id="word"></div>
+
+    <div class="translation" id="translation"></div>
+
+    <div class="buttons">
+        <button class="der" onclick="check('der')">der</button>
+        <button class="die" onclick="check('die')">die</button>
+        <button class="das" onclick="check('das')">das</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="score" id="score"></div>
+
+    <button class="next" onclick="nextWord()">Следующее слово</button>
+
+</div>
+
+<script>
+
+const words = [
+
+{article:"der", word:"Mut", ru:"смелость, храбрость"},
+{article:"die", word:"Idee", ru:"идея"},
+{article:"das", word:"Talent", ru:"талант"},
+{article:"die", word:"Treue", ru:"верность, преданность"},
+{article:"die", word:"Willenskraft", ru:"сила воли"},
+{article:"der", word:"Optimismus", ru:"оптимизм"},
+{article:"die", word:"Chance", ru:"шанс, возможность"},
+{article:"die", word:"Hoffnung", ru:"надежда"},
+{article:"die", word:"Motivation", ru:"мотивация"},
+{article:"die", word:"Achtsamkeit", ru:"осознанность"}
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showWord(){
+
+    const w = words[current];
+
+    document.getElementById("word").innerText = w.word;
+    document.getElementById("translation").innerText = w.ru;
+
+    document.getElementById("feedback").innerText = "";
+
+    answered = false;
+}
+
+function check(answer){
+
+    if(answered) return;
+
+    const correct = words[current].article;
+
+    if(answer === correct){
+
+        document.getElementById("feedback").innerHTML =
+        "✅ Верно! " + correct + " " + words[current].word;
+
+        score++;
+
+    } else {
+
+        document.getElementById("feedback").innerHTML =
+        "❌ Неверно! Правильно: " +
+        correct + " " + words[current].word;
+    }
+
+    document.getElementById("score").innerText =
+    "Счёт: " + score + " / " + words.length;
+
+    answered = true;
+}
+
+function nextWord(){
+
+    current++;
+
+    if(current >= words.length){
+        current = 0;
+    }
+
+    showWord();
+}
+
+showWord();
+
+document.getElementById("score").innerText =
+"Счёт: 0 / " + words.length;
+
+</script>
+
+</body>
+</html>
